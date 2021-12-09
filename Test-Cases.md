@@ -1,4 +1,4 @@
-A test case describes an executable action to verify if the expected result is met.
+A test case describes an executable action to verify if an expected result is met.
 
 In order to work with test cases, make sure you have created a project with a test suite first.
 
