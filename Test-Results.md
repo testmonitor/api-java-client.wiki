@@ -12,14 +12,14 @@ testResult
     .setDescription("This is what happend!")
     .setTestResultCategoryId(TestResultCategory.PASSED)
     .setTestRunId(testRun.getId())
-    .setTestCaseId(testCase.getId())
-    .setDraft(false);
+    .setTestCaseId(testCase.getId());
+
 client.testResults(project).create(testResult);
 ```
 
-### Test result catogories
+### Test result categories
 
-There are four test result categories, that correspondent with the categories in TestMonitor. 
+There are four test result categories available: 
 
 ```java
 TestResultCategory.PASSED
@@ -28,11 +28,31 @@ TestResultCategory.FAILED
 TestResultCategory.BLOCKING
 ```
 
+### Attachments
+
+You can add attachments using the addAttachment method:
+
+```java
+TestResult testResult = new TestResult();
+
+testResult
+    .setDescription("It didn't work!")
+    .setTestResultCategoryId(TestResultCategory.FAILED)
+    .setTestRunId(testRun.getId())
+    .setTestCaseId(testCase.getId());
+
+testResult.addAttachment(new File("myFile.txt"));
+
+client.testResults(project).create(testResult);
+```
+
+Please note that `failed` and `blocking` test results require an attachment as a default in TestMonitor. You can change this in your project settings.
+
 ### Draft state
 
 Draft test results are considered as 'incomplete'. They don't have an affect on the outcome of a test case or test run. When you create a test result, the default draft state is 'true'. Make sure you set the draft state to 'false' in order to make your test results final.
 
-### Attachments
+## Add an attachment
 
 If you want to add an attachment to a test result, you can use the `addAttachment` method:
 
