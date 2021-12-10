@@ -1,6 +1,6 @@
 A test run is a composition of test cases to be tested by one or more testers in a specific timeframe.
 
-In order to work with test suites, make sure you have created a project with a milestone first.
+In order to work with test runs, make sure you have created a project with a milestone first.
 
 ## Get a list of test runs
 
