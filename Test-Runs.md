@@ -55,6 +55,23 @@ Milestone milestone = client.milestones().get(1);
 TestRun testRun = client.testRuns(project).findOrCreate("A Test Run", milestone));
 ```
 
+You can use the `assignUsers` method to assign users to your test runs. You need to specify the test run and a list of user id's. You can add yourself to a test run following the example below:
+
+```java
+List<Integer> users = new ArrayList<>();
+users.add(client.users().currentUser().getId());
+client.testRuns(project).assignUsers(testRun, users);
+```
+
+You can use the `assignTestCases` method to assign test cases to your test runs. You need to specify the test run and a list of test case id's:
+
+```java
+List<Integer> testCases = new ArrayList<>();
+testCases.add(1);
+testCases.add(myTestCase.getId());
+client.testRuns(project).assignTestCases(testRun, testCases);
+```
+
 The client provides a convenient `findOrCreate` method. This will try to find a test run matching the given name first - otherwise, it will be created.
 
 ```java
