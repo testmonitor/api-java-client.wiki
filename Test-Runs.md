@@ -40,9 +40,10 @@ Project project = client.projects().get(1);
 TestRun testRun = client.testRuns(project).get(1);
 
 System.out.println(testRun.getId());
+System.out.println(testRun.getName());
 ```
 
-This will output the test run ID.
+This will output the test run ID and name.
 
 ## Create a test run
 
