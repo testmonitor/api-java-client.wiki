@@ -70,7 +70,7 @@ You can use the `assignUsers` method to assign users to your test runs. You need
 
 ```java
 List<Integer> users = new ArrayList<>();
-users.add(client.users().currentUser().getId());
+users.add(client.users().authenticatedUser().getId());
 client.testRuns(project).assignUsers(testRun, users);
 ```
 
